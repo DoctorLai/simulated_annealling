@@ -1,0 +1,7 @@
+contact_links:
+  - name: Question
+    url: https://github.com/DoctorLai/simulated_annealling/discussions
+    about: Ask how to solve a problem with the package or share what you made with it
+  - name: Security problem
+    url: https://github.com/DoctorLai/simulated_annealling/security/advisories/new
+    about: Report a vulnerability in private

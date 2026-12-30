@@ -1,50 +1,47 @@
+"use strict";
 
-var SimulatedAnnealing = require('simulated_annealling').SimulatedAnnealing;
+// In your own project, use require("simulated_annealling") instead.
+const { SimulatedAnnealing, anneal } = require("./index");
 
-var GetAnswerOfXSquareEqualsSixteen = (function() {
-	// parameters
-	let options = {
-		coolingFactor: 0.09,
-		stabilizingFactor: 1.005,
-		freezingTemperature: 0.001,
-		initialTemperature: 15,
-		initialStabilizer: 30
-	}
+// Solves x² = 16. The energy of a guess says how far its square is from 16.
+const getEnergy = (x) => Math.abs(x * x - 16);
+// A neighbor is at most 0.5 away.
+const getNeighbor = (x) => x + Math.random() - 0.5;
 
-	// final solution 
-	let x;
-	// current solution
-	let cur;
+const options = {
+  coolingFactor: 0.09,
+  stabilizingFactor: 1.005,
+  freezingTemperature: 0.001,
+  initialTemperature: 15,
+  initialStabilizer: 30,
+};
 
-	const getCost = (v) => {
-		return Math.abs(v * v - 16);
-	}
+// In one call, which returns the best solution of the whole run
+const { solution } = anneal(
+  { initial: Math.random() * 16, neighbor: getNeighbor, energy: getEnergy },
+  options,
+);
+console.log("Best solution: " + solution);
 
-	const generateNeighbor = () => {
-		// neighbour is within 0.5 distance
-		cur = x + (Math.random() - 0.5);
-		return getCost(cur);
-	}
-
-	const generateNewSolution = () => {
-		cur = Math.random() * 16; // guess a number between 0 to 16
-		x = cur;
-		return getCost(cur);
-	}
-
-	const acceptNeighbor = () => {
-		x = cur;
-	}	
-
-	// pass parameters to SA object
-	let SA = SimulatedAnnealing(options, generateNewSolution, generateNeighbor, acceptNeighbor);
-
-	// we need to continue simulating if temperature is still high
-	while (SA.Do()) {
-		// console.log("Temperature: " + SA.GetCurrentTemperature());
-		// console.log("GetCurrentEnergy: " + SA.GetCurrentEnergy());
-	}
-
-	// final solution
-	console.log("Solution is: " + x);
-})();
+// Step by step, where you keep the solutions
+let current;
+let candidate;
+const annealer = SimulatedAnnealing(
+  options,
+  () => {
+    current = Math.random() * 16;
+    return getEnergy(current);
+  },
+  () => {
+    candidate = getNeighbor(current);
+    return getEnergy(candidate);
+  },
+  () => {
+    current = candidate;
+  },
+);
+while (annealer.Do()) {
+  // console.log("Temperature: " + annealer.GetCurrentTemperature());
+  // console.log("Energy: " + annealer.GetCurrentEnergy());
+}
+console.log("Last solution: " + current);

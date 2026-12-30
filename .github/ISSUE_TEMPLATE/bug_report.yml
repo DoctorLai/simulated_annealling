@@ -1,0 +1,39 @@
+name: Bug report
+description: The package or the website does something wrong
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        A run is random, and its result is not always the best solution. That is a
+        [known limit](https://github.com/DoctorLai/simulated_annealling#limits), and
+        [other options](https://github.com/DoctorLai/simulated_annealling#choosing-the-options)
+        can lead to better results.
+  - type: textarea
+    id: code
+    attributes:
+      label: Code
+      description: The problem and the options, or what you did on the website. A seed makes it possible to repeat the run.
+      render: js
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected result
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual result
+    validations:
+      required: true
+  - type: input
+    id: versions
+    attributes:
+      label: Versions
+      description: The version of simulated_annealling, and of Node.js or your browser.
+      placeholder: simulated_annealling 2.1.0, Node.js 26.0.0
+    validations:
+      required: true
