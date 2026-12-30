@@ -1,0 +1,127 @@
+<header>
+  <div>
+    <h1>{{title}}</h1>
+    <p>{{tagline}}</p>
+  </div>
+  <div class="toolbar">
+    <label>
+      {{language}}
+      <select id="language" autocomplete="off">
+        {{languageOptions}}
+      </select>
+    </label>
+    <button id="theme" type="button">{{darkMode}}</button>
+  </div>
+</header>
+
+<main>
+  <noscript>
+    <p lang="en">This demo needs JavaScript.</p>
+  </noscript>
+
+  <div class="demo">
+    <svg id="map" viewBox="0 0 600 400" role="img" aria-label="{{map}}">
+      <polygon id="route" />
+      <g id="markers"></g>
+    </svg>
+    <div class="actions">
+      <button
+        id="start"
+        class="primary"
+        type="button"
+        data-start="{{start}}"
+        data-pause="{{pause}}"
+      >
+        {{start}}
+      </button>
+      <button id="new-cities" type="button">{{newCities}}</button>
+      <span>{{hint}}</span>
+    </div>
+    <div class="progress">
+      <dl>
+        <div>
+          <dt>{{temperature}}</dt>
+          <dd id="temperature"></dd>
+        </div>
+        <div>
+          <dt>{{bestLength}}</dt>
+          <dd id="best-length"></dd>
+        </div>
+        <div>
+          <dt>{{length}}</dt>
+          <dd id="length"></dd>
+        </div>
+      </dl>
+      <svg
+        id="chart"
+        viewBox="0 0 1 1"
+        preserveAspectRatio="none"
+        aria-hidden="true"
+      >
+        <polyline id="curve" />
+      </svg>
+    </div>
+  </div>
+
+  <div id="settings">
+    <div>
+      <label for="cities">{{cities}}</label>
+      <span class="value" aria-hidden="true"></span>
+      <input
+        id="cities"
+        name="cities"
+        type="range"
+        min="5"
+        max="150"
+        value="50"
+      />
+    </div>
+    <div>
+      <label for="initialTemperature">{{initialTemperature}}</label>
+      <span class="value" aria-hidden="true"></span>
+      <input
+        id="initialTemperature"
+        name="initialTemperature"
+        type="range"
+        min="1"
+        max="300"
+        value="100"
+      />
+    </div>
+    <div>
+      <label for="steps">{{steps}}</label>
+      <span class="value" aria-hidden="true"></span>
+      <input
+        id="steps"
+        name="steps"
+        type="range"
+        min="50"
+        max="1000"
+        step="50"
+        value="300"
+      />
+    </div>
+    <div>
+      <label for="cooling">{{cooling}}</label>
+      <select id="cooling" name="cooling">
+        <option value="linear">{{linear}}</option>
+        <option value="geometric" selected>{{geometric}}</option>
+      </select>
+    </div>
+  </div>
+
+  <h2>{{howItWorks}}</h2>
+  <p>{{explanation}}</p>
+
+  <h2>{{usage}}</h2>
+  <p>{{about}}</p>
+  <pre dir="ltr"><code>npm install simulated_annealling</code></pre>
+  <pre dir="ltr"><code>const { anneal } = require("simulated_annealling");
+
+const { solution, energy } = anneal(
+  { initial: cities, neighbor: reversePart, energy: routeLength },
+  <span id="options">{}</span>,
+);</code></pre>
+  <p><a href="{{root}}docs.html#annealproblem-options">{{docs}}</a></p>
+</main>
+<script src="{{root}}main.js" defer></script>
