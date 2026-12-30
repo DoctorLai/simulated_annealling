@@ -6,9 +6,10 @@ follow [Semantic Versioning][].
 [Keep a Changelog]: https://keepachangelog.com/en/1.1.0/
 [Semantic Versioning]: https://semver.org/spec/v2.0.0.html
 
-## [2.1.0] - 2026-12-30
+## [2.1.1] - 2026-12-30
 
-`SimulatedAnnealing` still works exactly like before. Everything new is optional.
+`SimulatedAnnealing` still works exactly like before. Everything new is optional. This is the first
+version on npm after 2.0.2, because 2.1.0 was not published.
 
 ### Added
 
@@ -43,7 +44,7 @@ follow [Semantic Versioning][].
 
 - First version on npm.
 
-[2.1.0]: https://www.npmjs.com/package/simulated_annealling/v/2.1.0
+[2.1.1]: https://www.npmjs.com/package/simulated_annealling/v/2.1.1
 [2.0.2]: https://www.npmjs.com/package/simulated_annealling/v/2.0.2
 [2.0.1]: https://www.npmjs.com/package/simulated_annealling/v/2.0.1
 [2.0.0]: https://www.npmjs.com/package/simulated_annealling/v/2.0.0

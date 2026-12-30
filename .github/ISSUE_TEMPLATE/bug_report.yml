@@ -34,6 +34,6 @@ body:
     attributes:
       label: Versions
       description: The version of simulated_annealling, and of Node.js or your browser.
-      placeholder: simulated_annealling 2.1.0, Node.js 26.0.0
+      placeholder: simulated_annealling 2.1.1, Node.js 26.0.0
     validations:
       required: true

@@ -1,6 +1,6 @@
 {
   "name": "simulated_annealling",
-  "version": "2.1.0",
+  "version": "2.1.1",
   "description": "Simulated annealing for Node.js and the browser. Finds good solutions to optimization problems, without dependencies",
   "keywords": [
     "simulated-annealing",
