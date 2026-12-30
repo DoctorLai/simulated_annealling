@@ -73,7 +73,8 @@ export interface Result<Solution> {
  *   energy: (x) => Math.abs(x * x - 16),
  * }); // About 4 or -4
  *
- * @throws {RangeError} If `coolingFactor` is negative or `cooling` is unknown.
+ * @throws {RangeError} If a number in the options is negative, infinite or `NaN`, or if `cooling` is
+ * unknown.
  * @throws {TypeError} If the energy of the initial solution is not a number.
  */
 export function anneal<Solution>(

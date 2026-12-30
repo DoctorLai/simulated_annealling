@@ -124,6 +124,7 @@ found it with 7,791 neighbors, and there are 653,837,184,000 different round tri
 ### Options
 
 `anneal` and `SimulatedAnnealing` have the same options. An option that is 0 has its default value.
+`anneal` rejects negative and infinite numbers.
 
 | Option                | Default       | Effect                                                                                                            |
 | --------------------- | ------------- | ----------------------------------------------------------------------------------------------------------------- |

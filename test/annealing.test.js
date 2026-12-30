@@ -238,9 +238,21 @@ describe("anneal", () => {
     expect(run(1)).not.toEqual(run(2));
   });
 
-  test("fails instead of running forever", () => {
+  // These runs would go on forever or end before they try anything.
+  test.each([
+    ["initialTemperature", Infinity],
+    ["initialTemperature", Math.max(...[])],
+    ["freezingTemperature", -1],
+    ["coolingFactor", -0.1],
+    ["initialStabilizer", Infinity],
+    ["stabilizingFactor", NaN],
+  ])("rejects the %s %d", (name, value) => {
     const problem = { initial: 1, neighbor: (x) => x, energy: (x) => x };
-    expect(() => anneal(problem, { coolingFactor: -0.1 })).toThrow(RangeError);
+    expect(() => anneal(problem, { [name]: value })).toThrow(
+      new RangeError(
+        `The ${name} must be a positive number, but it is ${value}`,
+      ),
+    );
   });
 
   test("fails if energy forgets to return a number", () => {

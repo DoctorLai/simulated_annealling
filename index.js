@@ -61,14 +61,26 @@ const SimulatedAnnealing = (
   };
 };
 
+const NUMERIC_OPTIONS = [
+  "initialTemperature",
+  "freezingTemperature",
+  "coolingFactor",
+  "initialStabilizer",
+  "stabilizingFactor",
+];
+
 /**
  * Looks for the solution with the lowest energy and returns the best one it has seen.
  */
 const anneal = ({ initial, neighbor, energy }, options = {}) => {
-  if (options.coolingFactor < 0) {
-    throw new RangeError(
-      "The coolingFactor must be positive, or the run never ends",
-    );
+  // With other numbers, a run could go on forever or end before it tries anything.
+  for (const name of NUMERIC_OPTIONS) {
+    const value = options[name];
+    if (value !== undefined && !(value >= 0 && value < Infinity)) {
+      throw new RangeError(
+        `The ${name} must be a positive number, but it is ${value}`,
+      );
+    }
   }
 
   let current = initial;
