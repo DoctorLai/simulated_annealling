@@ -20,8 +20,11 @@ const run = (command, args, cwd = project) =>
 beforeAll(async () => {
   project = await mkdtemp(join(tmpdir(), "simulated_annealling-"));
   await writeFile(join(project, "package.json"), "{}");
-  const [{ filename, files: packed }] = JSON.parse(
-    run("npm", ["pack", "--json", "--pack-destination", project], "."),
+  // npm 12 prints an object with the name of the package as the key, and older versions an array.
+  const [{ filename, files: packed }] = Object.values(
+    JSON.parse(
+      run("npm", ["pack", "--json", "--pack-destination", project], "."),
+    ),
   );
   files = packed.map(({ path }) => path).sort();
   run("npm", ["install", "--offline", "--no-audit", "--no-fund", filename]);
